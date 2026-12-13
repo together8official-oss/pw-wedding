@@ -342,7 +342,7 @@ function done(){if(off)return;off=true;h.classList.remove('loading');L.classList
   <p class="vtap" id="vtap">แตะที่คลิปเพื่อดูเต็ม · ปัดซ้ายขวาเพื่อดูคลิปอื่น</p>
   <div class="vbar">
     <button type="button" id="vprev" aria-label="คลิปก่อนหน้า">‹</button>
-    <span class="count num" id="vcount" aria-live="polite">1 / 11</span>
+    <span class="count num" id="vcount" aria-live="polite">5 / 11</span>
     <button type="button" id="vnext" aria-label="คลิปถัดไป">›</button>
   </div>
 </section>
@@ -679,7 +679,7 @@ void main(){vec2 st=vec2(vUv.x,(1.-vUv.y)*${RH});float b=uBlur+.006+.02*(1.-vUv.
   }
 
   /* motion: cur eases to target; dragging moves target directly */
-  let cur=0,target=0,vel=0,drag=null,last=performance.now(),born=performance.now(),seen=false;
+  let cur=4,target=4,vel=0,drag=null,last=performance.now(),born=performance.now(),seen=false;
   const go=i=>{target=Math.max(0,Math.min(N-1,Math.round(i)))};
   document.getElementById('vprev').onclick=()=>go(target-1);
   document.getElementById('vnext').onclick=()=>go(target+1);
