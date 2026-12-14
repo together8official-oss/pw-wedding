@@ -255,6 +255,23 @@ html.loading,html.loading body{overflow:hidden}
 .loader.done{opacity:0;visibility:hidden}
 </style>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin="anonymous">
+<style>
+/* in-app browsers (LINE) resize the page itself when their bars show or hide: lock heights in px so the scroll position does not jump */
+html.pxvh{--step:calc(var(--u) * 1.05);--tb:calc(var(--lh) - var(--u))}
+html.pxvh .stage{height:var(--lh)}
+html.pxvh .depth.live{height:calc(var(--lh) + 8 * var(--step))}
+html.pxvh .depth.live+main{margin-top:calc(var(--u) * -.85)}
+html.pxvh .vids{height:var(--u)}
+html.pxvh #videos{margin-top:clamp(160px,calc(var(--u) * .45),480px)}
+</style>
+<script>
+(function(){var d=document.documentElement,touch=matchMedia('(pointer:coarse)').matches,w=0,u=0,lh=0;
+function big(){var p=document.createElement('div');p.style.cssText='position:absolute;top:0;left:0;width:1px;visibility:hidden;height:100vh;height:100lvh';(document.body||d).appendChild(p);var h=p.offsetHeight;p.remove();return h}
+function set(){var iw=innerWidth,ih=innerHeight;
+  if(!touch||iw!==w){w=iw;u=ih;lh=Math.max(ih,big())}else{lh=Math.max(lh,ih)}
+  d.style.setProperty('--u',u+'px');d.style.setProperty('--lh',lh+'px');d.classList.add('pxvh')}
+set();addEventListener('resize',set);addEventListener('DOMContentLoaded',set)})();
+</script>
 </head>
 <body>
 <div class="loader" id="loader" role="status" aria-live="polite"><img src="logo.svg" alt="" width="3589" height="3268"><span class="lbar"><i></i></span><p>กำลังโหลด…</p></div>
